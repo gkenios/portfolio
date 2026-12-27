@@ -13,11 +13,13 @@ export function ImageSlide({ hobby, isCenter }: SlideProps) {
       <img
         src={hobby.source}
         alt={hobby.title}
+        width={512}
+        height={512}
         decoding="async"
         className="relative w-full h-full object-contain p-6"
         style={{
-          transition: 'filter 0.5s ease',
-          filter: isCenter ? 'grayscale(0%) brightness(1)' : 'grayscale(90%) brightness(0.6)',
+          transition: 'opacity 0.5s ease',
+          opacity: isCenter ? 1 : 0.45,
         }}
       />
     </div>

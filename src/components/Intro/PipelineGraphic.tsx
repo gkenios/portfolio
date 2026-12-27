@@ -19,21 +19,16 @@ const edges = [
   { d: 'M 220 270 C 295 270, 295 210, 370 210', delay: 1.2 },
 ];
 
-type PipelineGraphicProps = {
-  isActive?: boolean;
-};
-
-export function PipelineGraphic({ isActive = true }: PipelineGraphicProps) {
-  const playState = isActive ? 'running' : 'paused';
-
+export function PipelineGraphic() {
   return (
     <svg
       viewBox="0 0 460 420"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full max-w-md lg:max-w-lg"
+      className="w-full max-w-md lg:max-w-lg contain-[layout_style_paint]"
       aria-hidden="true"
     >
+      <style>{`@keyframes flow{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}`}</style>
       {/* Static background edges */}
       {edges.map((e, i) => (
         <path
@@ -55,11 +50,8 @@ export function PipelineGraphic({ isActive = true }: PipelineGraphicProps) {
             strokeLinecap="round"
             strokeDasharray="6 30"
             opacity="0.22"
-            style={{
-              animation: 'flow 2.4s linear infinite',
-              animationDelay: `${e.delay}s`,
-              animationPlayState: playState,
-            }}
+            className="animate-[flow_2.4s_linear_infinite] group-data-[paused=true]:[animation-play-state:paused]"
+            style={{ animationDelay: `${e.delay}s` }}
           />
           <path
             d={e.d}
@@ -67,11 +59,8 @@ export function PipelineGraphic({ isActive = true }: PipelineGraphicProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeDasharray="6 30"
-            style={{
-              animation: 'flow 2.4s linear infinite',
-              animationDelay: `${e.delay}s`,
-              animationPlayState: playState,
-            }}
+            className="animate-[flow_2.4s_linear_infinite] group-data-[paused=true]:[animation-play-state:paused]"
+            style={{ animationDelay: `${e.delay}s` }}
           />
         </g>
       ))}

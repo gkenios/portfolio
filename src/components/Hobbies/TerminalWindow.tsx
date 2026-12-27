@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 
 type TerminalWindowProps = {
   codeSnippet: string;
@@ -11,14 +12,32 @@ export function TerminalWindow({
   accentColor,
   isActive = true,
 }: TerminalWindowProps) {
-  const [charIndex, setCharIndex] = useState(0);
+  const codeRef = useRef<HTMLSpanElement>(null);
 
+  // Mutate text directly via ref so the typing effect causes zero React re-renders.
   useEffect(() => {
-    if (!isActive) return;
-    const delay = charIndex < codeSnippet.length ? 45 : 2000;
-    const t = setTimeout(() => setCharIndex((i) => (i >= codeSnippet.length ? 0 : i + 1)), delay);
-    return () => clearTimeout(t);
-  }, [charIndex, codeSnippet.length, isActive]);
+    const node = codeRef.current;
+    if (!node) return;
+
+    if (!isActive) {
+      node.textContent = codeSnippet;
+      return;
+    }
+
+    let charIndex = 0;
+    let timerId = 0;
+    node.textContent = '';
+
+    const tick = () => {
+      charIndex = charIndex >= codeSnippet.length ? 0 : charIndex + 1;
+      node.textContent = codeSnippet.slice(0, charIndex);
+      const delay = charIndex < codeSnippet.length ? 45 : 2000;
+      timerId = window.setTimeout(tick, delay);
+    };
+
+    timerId = window.setTimeout(tick, 45);
+    return () => window.clearTimeout(timerId);
+  }, [codeSnippet, isActive]);
 
   return (
     <div
@@ -35,14 +54,14 @@ export function TerminalWindow({
         className="notranslate text-[9px] leading-snug font-mono text-left flex-1 whitespace-pre-wrap"
         style={{ color: accentColor }}
       >
-        <span>{codeSnippet.slice(0, charIndex)}</span>
-        <span
+        <span ref={codeRef}>{codeSnippet}</span>
+        <motion.span
           className="inline-block w-px h-3 align-text-bottom"
-          style={{
-            background: accentColor,
-            animation: 'blink 1.06s steps(2, start) infinite',
-            animationPlayState: isActive ? 'running' : 'paused',
-          }}
+          style={{ background: accentColor }}
+          animate={isActive ? { opacity: [1, 1, 0, 0] } : { opacity: 1 }}
+          transition={
+            isActive ? { duration: 1.06, repeat: Infinity, times: [0, 0.49, 0.5, 1] } : undefined
+          }
         />
       </pre>
     </div>

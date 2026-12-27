@@ -11,11 +11,11 @@ type SkillsProps = {
 export function Skills({ categories }: SkillsProps) {
   return (
     <motion.div
-      className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-10"
       variants={fadeUp}
       initial="hidden"
       whileInView="visible"
       viewport={scrollViewport}
+      className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-10"
     >
       {categories.map((cat) => (
         <div key={cat.label}>

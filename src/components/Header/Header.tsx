@@ -1,5 +1,5 @@
-import { useCallback, useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { Sun, Moon, Menu, X } from 'lucide-react';
 
 import { ease } from '../../lib/animations';
@@ -14,41 +14,23 @@ type HeaderProps = {
 };
 
 export function Header({ sections, isDark, onToggleTheme }: HeaderProps) {
-  const [isScrolled, setIsScrolled] = useState(
-    () => typeof window !== 'undefined' && window.scrollY > 20
-  );
+  const { scrollY } = useScroll();
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const lastScrollYRef = useRef(0);
-  const rafRef = useRef<number>(0);
+  const lastScrollY = useRef(0);
 
-  const handleScroll = useCallback(() => {
-    if (rafRef.current) return;
-    rafRef.current = requestAnimationFrame(() => {
-      rafRef.current = 0;
-      const currentY = window.scrollY;
-      const delta = currentY - lastScrollYRef.current;
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setIsScrolled(latest > 20);
 
-      setIsScrolled(currentY > 20);
-
-      if (currentY <= 80) {
-        setIsVisible(true);
-        lastScrollYRef.current = currentY;
-      } else if (Math.abs(delta) >= SCROLL_DELTA_THRESHOLD) {
-        setIsVisible(delta < 0);
-        lastScrollYRef.current = currentY;
-      }
-    });
-  }, []);
-
-  useEffect(() => {
-    lastScrollYRef.current = window.scrollY;
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [handleScroll]);
+    if (latest <= 80) {
+      setIsVisible(true);
+      lastScrollY.current = latest;
+    } else if (Math.abs(latest - lastScrollY.current) >= SCROLL_DELTA_THRESHOLD) {
+      setIsVisible(latest < lastScrollY.current);
+      lastScrollY.current = latest;
+    }
+  });
 
   const handleNavClick = () => setMobileOpen(false);
 
@@ -57,14 +39,14 @@ export function Header({ sections, isDark, onToggleTheme }: HeaderProps) {
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: isVisible ? 0 : -80, opacity: isVisible ? 1 : 0 }}
-        transition={{ duration: 0.3, ease }}
+        transition={{ duration: 0.28, ease }}
         aria-hidden={!isVisible}
-        className={`fixed top-4 right-4 md:right-auto md:left-1/2 z-50 w-fit md:-translate-x-1/2 rounded-xl px-4 py-2 will-change-transform transition-[background-color,border-color,box-shadow] duration-300 ${
+        className={`fixed top-4 right-4 md:right-auto md:left-1/2 md:-translate-x-1/2 z-50 w-fit rounded-xl border px-4 py-2 will-change-transform transition-[background-color,border-color,box-shadow] duration-250 ${
           isVisible ? '' : 'pointer-events-none'
         } ${
-          isScrolled
-            ? 'bg-bg/70 backdrop-blur-md border border-border-main/40 shadow-lg'
-            : 'bg-bg/20 backdrop-blur-sm border border-border-main/10'
+          isVisible && isScrolled
+            ? 'bg-bg/80 backdrop-blur-md border-border-main/45 shadow-lg'
+            : 'bg-bg/30 border-border-main/15'
         }`}
       >
         <nav className="flex items-center gap-0.5">

@@ -116,7 +116,7 @@ export function Hobbies({ hobbies }: HobbiesProps) {
               variants={cardVariants}
               animate={variant}
               onClick={() => !isCenter && setActive(i)}
-              className="absolute w-48 md:w-60 aspect-square rounded-2xl overflow-hidden"
+              className="absolute w-48 md:w-60 aspect-square rounded-2xl overflow-hidden will-change-transform"
               style={{
                 cursor: !isCenter ? 'pointer' : 'default',
                 transformStyle: 'preserve-3d',

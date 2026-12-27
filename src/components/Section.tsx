@@ -7,14 +7,22 @@ type SectionProps = {
   title: string;
   description: string;
   subtle?: boolean;
+  intrinsicHeight?: number;
   children: ReactNode;
 };
 
-export function Section({ title, description, subtle = false, children }: SectionProps) {
+export function Section({
+  title,
+  description,
+  subtle = false,
+  intrinsicHeight,
+  children,
+}: SectionProps) {
   return (
     <section
       id={title}
-      className={`scroll-mt-20 py-28 px-6 md:px-12 lg:px-20${subtle ? ' bg-bg-subtle' : ''}`}
+      className={`[contain:layout_style] scroll-mt-20 py-28 px-6 md:px-12 lg:px-20${subtle ? ' bg-bg-subtle' : ''}${intrinsicHeight ? ' [content-visibility:auto]' : ''}`}
+      style={intrinsicHeight ? { containIntrinsicSize: `auto ${intrinsicHeight}px` } : undefined}
     >
       <div className="max-w-5xl mx-auto">
         <motion.div

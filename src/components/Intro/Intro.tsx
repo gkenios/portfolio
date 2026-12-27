@@ -17,17 +17,18 @@ type IntroProps = {
 
 export function Intro({ fullName, role, about, cvUrl, contactDetails }: IntroProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef);
+  const isInView = useInView(sectionRef, { amount: 0.25 });
 
   const iconSvgClass = 'w-4 h-4';
   const iconBoarderClass =
-    'w-10 h-10 rounded-full border border-border-main/40 bg-bg/20 backdrop-blur-sm flex items-center justify-center text-muted hover:bg-bg/70 hover:backdrop-blur-md hover:border-border-main/60 hover:text-foreground hover:shadow-md transition-all duration-300';
+    'w-10 h-10 rounded-full border border-border-main/50 bg-surface/60 flex items-center justify-center text-muted hover:bg-surface hover:border-border-main hover:text-foreground hover:shadow-md transition-[background-color,border-color,color,box-shadow] duration-200';
 
   return (
     <section
       ref={sectionRef}
       id="intro"
-      className="scroll-mt-20 min-h-screen flex items-center px-6 md:px-12 lg:px-20 relative overflow-hidden"
+      data-paused={String(!isInView)}
+      className="group [contain:layout_style] scroll-mt-20 min-h-screen flex items-center px-6 md:px-12 lg:px-20 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center py-24">
         {/* Text */}
@@ -96,7 +97,7 @@ export function Intro({ fullName, role, about, cvUrl, contactDetails }: IntroPro
           transition={{ duration: 1.2, delay: 0.5 }}
           className="hidden lg:flex justify-end"
         >
-          <PipelineGraphic isActive={isInView} />
+          <PipelineGraphic />
         </motion.div>
       </div>
 
@@ -107,10 +108,7 @@ export function Intro({ fullName, role, about, cvUrl, contactDetails }: IntroPro
         transition={{ delay: 1.8, duration: 1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
-        <ChevronDown
-          className="w-5 h-5 text-dim animate-bounce"
-          style={{ animationPlayState: isInView ? 'running' : 'paused' }}
-        />
+        <ChevronDown className="w-5 h-5 text-dim animate-bounce group-data-[paused=true]:[animation-play-state:paused]" />
       </motion.div>
     </section>
   );
