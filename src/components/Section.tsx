@@ -21,7 +21,7 @@ export function Section({
   return (
     <section
       id={title}
-      className={`[contain:layout_style] scroll-mt-20 py-28 px-6 md:px-12 lg:px-20${subtle ? ' bg-bg-subtle' : ''}${intrinsicHeight ? ' [content-visibility:auto]' : ''}`}
+      className={`contain-[layout_style] scroll-mt-20 py-28 px-6 md:px-12 lg:px-20${subtle ? ' bg-bg-subtle' : ''}${intrinsicHeight ? ' [content-visibility:auto]' : ''}`}
       style={intrinsicHeight ? { containIntrinsicSize: `auto ${intrinsicHeight}px` } : undefined}
     >
       <div className="max-w-5xl mx-auto">

@@ -41,7 +41,7 @@ export function TerminalWindow({
 
   return (
     <div
-      className="w-full h-full p-3 flex flex-col rounded-xl overflow-hidden [contain:strict]"
+      className="w-full h-full p-3 flex flex-col rounded-xl overflow-hidden contain-strict"
       style={{ background: '#0d1117', border: '1px solid rgba(255,255,255,0.1)' }}
     >
       <div className="flex gap-1.5 mb-3">

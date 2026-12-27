@@ -28,7 +28,7 @@ export function Intro({ fullName, role, about, cvUrl, contactDetails }: IntroPro
       ref={sectionRef}
       id="intro"
       data-paused={String(!isInView)}
-      className="group [contain:layout_style] scroll-mt-20 min-h-screen flex items-center px-6 md:px-12 lg:px-20 relative overflow-hidden"
+      className="group contain-[layout_style] scroll-mt-20 min-h-screen flex items-center px-6 md:px-12 lg:px-20 relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center py-24">
         {/* Text */}

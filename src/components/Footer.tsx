@@ -10,7 +10,7 @@ type FooterProps = {
 export function Footer({ fullName, contactDetails, subtle = false }: FooterProps) {
   return (
     <footer
-      className={`[contain:layout_style] py-6 px-6 border-t border-border-main${subtle ? ' bg-bg-subtle' : ''}`}
+      className={`contain-[layout_style] py-6 px-6 border-t border-border-main${subtle ? ' bg-bg-subtle' : ''}`}
     >
       <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-0 sm:justify-between">
         <p className="text-[11px] text-muted">
