@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 
 import { SkillTile } from './SkillTile';
-import { fadeUp } from '../../lib/animations';
+import { fadeUp, scrollViewport } from '../../lib/animations';
 import type { SkillCategory } from '../../types';
 
 type SkillsProps = {
@@ -15,7 +15,7 @@ export function Skills({ categories }: SkillsProps) {
       variants={fadeUp}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: '-60px' }}
+      viewport={scrollViewport}
     >
       {categories.map((cat) => (
         <div key={cat.label}>

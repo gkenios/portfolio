@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 
 import { ProjectCard } from './ProjectCard';
+import { ease, scrollViewport } from '../../lib/animations';
 import { formatPeriod } from '../../lib/format';
 import type { ExperienceEntry } from '../../types';
 
@@ -14,10 +15,10 @@ export function Experience({ experienceEntries }: ExperienceProps) {
       {experienceEntries.map((entry, index) => (
         <motion.div
           key={index}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
+          viewport={scrollViewport}
+          transition={{ duration: 0.45, ease }}
           className="py-12 grid grid-cols-1 md:grid-cols-[176px_1fr] gap-8 md:gap-16"
         >
           {/* Metadata – desktop only */}

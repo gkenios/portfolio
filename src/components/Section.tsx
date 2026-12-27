@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 
-import { fadeUp } from '../lib/animations';
+import { fadeUp, scrollViewport } from '../lib/animations';
 
 type SectionProps = {
   title: string;
@@ -21,7 +21,7 @@ export function Section({ title, description, subtle = false, children }: Sectio
           variants={fadeUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={scrollViewport}
           className="mb-16"
         >
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent mb-3">{title}</p>

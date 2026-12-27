@@ -68,6 +68,16 @@
 }
 
 /* ── Global styles ─────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @keyframes flow {
   from {
     stroke-dashoffset: 36;

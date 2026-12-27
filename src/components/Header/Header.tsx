@@ -2,7 +2,10 @@ import { useCallback, useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Sun, Moon, Menu, X } from 'lucide-react';
 
+import { ease } from '../../lib/animations';
 import { HamburgerDropdown } from './HamburgerDropdown';
+
+const SCROLL_DELTA_THRESHOLD = 12;
 
 type HeaderProps = {
   sections: string[];
@@ -24,10 +27,15 @@ export function Header({ sections, isDark, onToggleTheme }: HeaderProps) {
     rafRef.current = requestAnimationFrame(() => {
       rafRef.current = 0;
       const currentY = window.scrollY;
-      const lastY = lastScrollYRef.current;
-      if (currentY !== lastY) {
-        setIsVisible(!(currentY > lastY && currentY > 100));
-        setIsScrolled(currentY > 20);
+      const delta = currentY - lastScrollYRef.current;
+
+      setIsScrolled(currentY > 20);
+
+      if (currentY <= 80) {
+        setIsVisible(true);
+        lastScrollYRef.current = currentY;
+      } else if (Math.abs(delta) >= SCROLL_DELTA_THRESHOLD) {
+        setIsVisible(delta < 0);
         lastScrollYRef.current = currentY;
       }
     });
@@ -47,9 +55,9 @@ export function Header({ sections, isDark, onToggleTheme }: HeaderProps) {
   return (
     <>
       <motion.header
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: isVisible ? 0 : -100, opacity: isVisible ? 1 : 0 }}
-        transition={{ type: 'spring', stiffness: 900, damping: 35, mass: 0.15 }}
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: isVisible ? 0 : -80, opacity: isVisible ? 1 : 0 }}
+        transition={{ duration: 0.3, ease }}
         aria-hidden={!isVisible}
         className={`fixed top-4 right-4 md:right-auto md:left-1/2 z-50 w-fit md:-translate-x-1/2 rounded-xl px-4 py-2 will-change-transform transition-[background-color,border-color,box-shadow] duration-300 ${
           isVisible ? '' : 'pointer-events-none'

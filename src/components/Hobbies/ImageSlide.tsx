@@ -13,7 +13,6 @@ export function ImageSlide({ hobby, isCenter }: SlideProps) {
       <img
         src={hobby.source}
         alt={hobby.title}
-        loading="lazy"
         decoding="async"
         className="relative w-full h-full object-contain p-6"
         style={{

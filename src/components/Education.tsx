@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 
+import { ease, scrollViewport } from '../lib/animations';
 import { formatPeriod } from '../lib/format';
 import type { EducationEntry } from '../types';
 
@@ -13,10 +14,10 @@ export function Education({ educationEntries }: EducationProps) {
       {educationEntries.map((entry, index) => (
         <motion.div
           key={index}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: index * 0.08 }}
+          viewport={scrollViewport}
+          transition={{ duration: 0.45, delay: index * 0.05, ease }}
           className="py-10 grid grid-cols-1 md:grid-cols-[176px_1fr] gap-8 md:gap-16"
         >
           {/* Period – desktop only */}

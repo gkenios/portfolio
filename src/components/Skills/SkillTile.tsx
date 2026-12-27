@@ -17,7 +17,6 @@ export function SkillTile({ name, icon }: SkillTileProps) {
         <img
           src={icon}
           alt=""
-          loading="lazy"
           decoding="async"
           width="24"
           height="24"

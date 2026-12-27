@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { ImageSlide } from './ImageSlide';
 import { TerminalSlide } from './TerminalSlide';
-import { fadeUp } from '../../lib/animations';
+import { fadeUp, scrollViewport } from '../../lib/animations';
 import type { Hobby } from '../../types';
 
 const INTERVAL = 4500;
@@ -96,7 +96,7 @@ export function Hobbies({ hobbies }: HobbiesProps) {
       variants={fadeUp}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true }}
+      viewport={scrollViewport}
     >
       {/* 3D Carousel */}
       <div
