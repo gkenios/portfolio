@@ -148,9 +148,11 @@ export function Hobbies({ hobbies }: HobbiesProps) {
                 className="text-4xl md:text-5xl font-black tracking-tight mb-4 text-center"
                 style={{ color: hobby.accentColor }}
               >
-                {hobby.title}
+                <span>{hobby.title}</span>
               </h3>
-              <p className="text-base text-muted italic leading-relaxed">{hobby.text}</p>
+              <p className="text-base text-muted italic leading-relaxed">
+                <span>{hobby.text}</span>
+              </p>
             </motion.div>
           </AnimatePresence>
         </div>

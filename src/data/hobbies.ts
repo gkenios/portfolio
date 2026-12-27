@@ -7,7 +7,7 @@ export const HOBBIES: Hobby[] = [
   {
     type: 'image', // Can be 'image' or 'terminal'
     title: 'Run.',
-    text: 'Running is my way to distress. My favorite running spot is Vondelpark!',
+    text: 'Running is my way to de-stress. My favorite running spot is Vondelpark!',
     accentColor: '#f59e0b',
     source: ShoesImg,
   },
