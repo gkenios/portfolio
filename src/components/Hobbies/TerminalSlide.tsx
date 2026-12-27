@@ -1,7 +1,7 @@
 import { TerminalWindow } from './TerminalWindow';
 import type { SlideProps } from './types';
 
-export function TerminalSlide({ hobby, isCenter }: SlideProps) {
+export function TerminalSlide({ hobby, isCenter, isActive = true }: SlideProps) {
   return (
     <div
       className="w-full h-full flex items-center justify-center p-7"
@@ -11,7 +11,11 @@ export function TerminalSlide({ hobby, isCenter }: SlideProps) {
       }}
     >
       <div className="w-full h-full">
-        <TerminalWindow codeSnippet={hobby.source} accentColor={hobby.accentColor} />
+        <TerminalWindow
+          codeSnippet={hobby.source}
+          accentColor={hobby.accentColor}
+          isActive={isActive}
+        />
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { ChevronDown, Download } from 'lucide-react';
 
 import { DynamicIcon } from '../ContactIcons';
@@ -15,12 +16,16 @@ type IntroProps = {
 };
 
 export function Intro({ fullName, role, about, cvUrl, contactDetails }: IntroProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef);
+
   const iconSvgClass = 'w-4 h-4';
   const iconBoarderClass =
     'w-10 h-10 rounded-full border border-border-main/40 bg-bg/20 backdrop-blur-sm flex items-center justify-center text-muted hover:bg-bg/70 hover:backdrop-blur-md hover:border-border-main/60 hover:text-foreground hover:shadow-md transition-all duration-300';
 
   return (
     <section
+      ref={sectionRef}
       id="intro"
       className="scroll-mt-20 min-h-screen flex items-center px-6 md:px-12 lg:px-20 relative overflow-hidden"
     >
@@ -91,7 +96,7 @@ export function Intro({ fullName, role, about, cvUrl, contactDetails }: IntroPro
           transition={{ duration: 1.2, delay: 0.5 }}
           className="hidden lg:flex justify-end"
         >
-          <PipelineGraphic />
+          <PipelineGraphic isActive={isInView} />
         </motion.div>
       </div>
 
@@ -102,7 +107,10 @@ export function Intro({ fullName, role, about, cvUrl, contactDetails }: IntroPro
         transition={{ delay: 1.8, duration: 1 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
-        <ChevronDown className="w-5 h-5 text-dim animate-bounce" />
+        <ChevronDown
+          className="w-5 h-5 text-dim animate-bounce"
+          style={{ animationPlayState: isInView ? 'running' : 'paused' }}
+        />
       </motion.div>
     </section>
   );

@@ -43,11 +43,9 @@ export type NestedExperienceEntry = FlatExperienceEntry & {
 export type ExperienceEntry = FlatExperienceEntry | NestedExperienceEntry;
 
 // Skills
-import type React from 'react';
-
 export type SkillItem = {
   name: string;
-  icon?: React.FC<React.SVGProps<SVGSVGElement>>;
+  icon?: string;
 };
 
 export type SkillCategory = {

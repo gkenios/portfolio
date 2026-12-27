@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, type BezierDefinition } from 'framer-motion';
+import { AnimatePresence, motion, useInView, type BezierDefinition } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 
 import { ImageSlide } from './ImageSlide';
@@ -61,6 +61,8 @@ export function Hobbies({ hobbies }: HobbiesProps) {
   // State
   const [active, setActive] = useState(0);
   const touchStartX = useRef<number | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { margin: '100px' });
 
   // Derived
   const hobby = hobbies[active];
@@ -68,9 +70,10 @@ export function Hobbies({ hobbies }: HobbiesProps) {
 
   // Effects
   useEffect(() => {
+    if (!isInView) return;
     const timer = setTimeout(() => setActive((a) => (a + 1) % totalHobbies), INTERVAL);
     return () => clearTimeout(timer);
-  }, [active, totalHobbies]);
+  }, [active, totalHobbies, isInView]);
 
   // Handlers
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -88,7 +91,13 @@ export function Hobbies({ hobbies }: HobbiesProps) {
   };
 
   return (
-    <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+    <motion.div
+      ref={containerRef}
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+    >
       {/* 3D Carousel */}
       <div
         className="relative flex items-center justify-center h-64 md:h-80"
@@ -116,7 +125,9 @@ export function Hobbies({ hobbies }: HobbiesProps) {
               }}
             >
               {h.type === 'image' && <ImageSlide hobby={h} isCenter={isCenter} />}
-              {h.type === 'terminal' && <TerminalSlide hobby={h} isCenter={isCenter} />}
+              {h.type === 'terminal' && (
+                <TerminalSlide hobby={h} isCenter={isCenter} isActive={isInView} />
+              )}
             </motion.div>
           );
         })}
