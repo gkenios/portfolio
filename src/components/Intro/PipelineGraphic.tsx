@@ -2,32 +2,12 @@ const devicon = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
 const simpleIcons = 'https://cdn.simpleicons.org';
 
 const nodes = [
-  { cx: 70, cy: 90, r: 26, accent: false, icon: `${devicon}/apachekafka/apachekafka-original.svg` },
+  { cx: 70, cy: 90, r: 26, accent: false, icon: `${simpleIcons}/apachekafka` },
   { cx: 70, cy: 210, r: 26, accent: false, icon: `${simpleIcons}/googlesheets` },
-  {
-    cx: 70,
-    cy: 330,
-    r: 26,
-    accent: false,
-    icon: `${devicon}/azuresqldatabase/azuresqldatabase-original.svg`,
-  },
+  { cx: 70, cy: 330, r: 26, accent: false, icon: `${devicon}/azuresqldatabase/azuresqldatabase-original.svg` },
   { cx: 220, cy: 150, r: 26, accent: false, icon: `${simpleIcons}/databricks/FF3621` },
   { cx: 220, cy: 270, r: 26, accent: false, icon: `${simpleIcons}/snowflake` },
   { cx: 370, cy: 210, r: 32, accent: true, icon: `${simpleIcons}/apacheparquet` },
-  {
-    cx: 490,
-    cy: 130,
-    r: 24,
-    accent: false,
-    icon: 'https://api.iconify.design/logos/microsoft-power-bi.svg',
-  },
-  {
-    cx: 490,
-    cy: 290,
-    r: 24,
-    accent: false,
-    icon: 'https://api.iconify.design/logos/tableau-icon.svg',
-  },
 ];
 
 const edges = [
@@ -37,8 +17,6 @@ const edges = [
   { d: 'M 70 330 C 145 330, 145 270, 220 270', delay: 0.8 },
   { d: 'M 220 150 C 295 150, 295 210, 370 210', delay: 1.0 },
   { d: 'M 220 270 C 295 270, 295 210, 370 210', delay: 1.2 },
-  { d: 'M 370 210 C 430 210, 430 130, 490 130', delay: 1.4 },
-  { d: 'M 370 210 C 430 210, 430 290, 490 290', delay: 1.6 },
 ];
 
 type PipelineGraphicProps = {
@@ -50,7 +28,7 @@ export function PipelineGraphic({ isActive = true }: PipelineGraphicProps) {
 
   return (
     <svg
-      viewBox="0 0 560 420"
+      viewBox="0 0 460 420"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className="w-full max-w-md lg:max-w-lg"

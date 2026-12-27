@@ -26,14 +26,14 @@
 
 All site content lives in `src/data/`. No component code needs to change for typical updates:
 
-- **Personal info, bio, CV link** → `src/data/me.ts`
+- **Personal info, site URL, bio, CV link** → `src/data/me.ts`
 - **Section titles & descriptions** → `src/data/sections.ts`
 - **Skills** → `src/data/skills.ts`
 - **Work experience** → `src/data/experience.ts`
 - **Education** → `src/data/education.ts`
 - **Hobbies** → `src/data/hobbies.ts`
 
-Skill icons are served from `public/icons/` as SVGs.
+Skill and pipeline icons are loaded from CDN URLs (Devicon and Simple Icons). `robots.txt` and `sitemap.xml` are generated automatically from `SITE_URL` at build time.
 
 ## Attributions
 
