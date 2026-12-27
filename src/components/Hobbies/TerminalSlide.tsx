@@ -8,7 +8,7 @@ export function TerminalSlide({ hobby, isCenter, isActive = true }: SlideProps) 
         <TerminalWindow
           codeSnippet={hobby.source}
           accentColor={hobby.accentColor}
-          isActive={isActive && isCenter}
+          isActive={isActive}
         />
       </div>
       <div

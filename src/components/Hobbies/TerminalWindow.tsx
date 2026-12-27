@@ -13,29 +13,25 @@ export function TerminalWindow({
   isActive = true,
 }: TerminalWindowProps) {
   const codeRef = useRef<HTMLSpanElement>(null);
+  const charIndexRef = useRef(0);
 
   // Mutate text directly via ref so the typing effect causes zero React re-renders.
   useEffect(() => {
     const node = codeRef.current;
-    if (!node) return;
+    if (!node || !isActive) return;
 
-    if (!isActive) {
-      node.textContent = codeSnippet;
-      return;
-    }
-
-    let charIndex = 0;
     let timerId = 0;
-    node.textContent = '';
 
     const tick = () => {
-      charIndex = charIndex >= codeSnippet.length ? 0 : charIndex + 1;
-      node.textContent = codeSnippet.slice(0, charIndex);
-      const delay = charIndex < codeSnippet.length ? 45 : 2000;
+      charIndexRef.current =
+        charIndexRef.current >= codeSnippet.length ? 0 : charIndexRef.current + 1;
+      node.textContent = codeSnippet.slice(0, charIndexRef.current);
+      const delay = charIndexRef.current < codeSnippet.length ? 45 : 2000;
       timerId = window.setTimeout(tick, delay);
     };
 
-    timerId = window.setTimeout(tick, 45);
+    const initialDelay = charIndexRef.current < codeSnippet.length ? 45 : 2000;
+    timerId = window.setTimeout(tick, initialDelay);
     return () => window.clearTimeout(timerId);
   }, [codeSnippet, isActive]);
 
@@ -54,7 +50,7 @@ export function TerminalWindow({
         className="notranslate text-[9px] leading-snug font-mono text-left flex-1 whitespace-pre-wrap"
         style={{ color: accentColor }}
       >
-        <span ref={codeRef}>{codeSnippet}</span>
+        <span ref={codeRef} />
         <motion.span
           className="inline-block w-px h-3 align-text-bottom"
           style={{ background: accentColor }}
